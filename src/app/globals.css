@@ -1,0 +1,210 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────── design tokens ─────────────────────────
+   Palette comes from the logo: ink black + antique gold (#A58450 sampled from the swoosh),
+   plus deep forest green for primary actions and dark surfaces. Tokens flip in dark mode,
+   so components use bg-paper / text-ink / border-line and rarely need dark: variants. */
+:root {
+  --paper: #f4f6f5;
+  --surface: #ffffff;
+  --sunk: #e9eeec;
+  --ink: #171a19;
+  --muted: #5a6560;
+  --line: #dce1de;
+
+  --forest: #0e3b2f;
+  --forest-deep: #0a2b23;
+  --gold: #a58450;
+  --gold-soft: #d4b67f;
+  --gold-text: #7c5f27;
+
+  --cta: #0e3b2f;
+  --cta-ink: #ffffff;
+  --cta-hover: #165443;
+  --link: #0e5a45;
+
+  --ok: #12755a;
+  --warn: #a85a05;
+  --info: #4b43b0;
+}
+
+.dark {
+  --paper: #0b1310;
+  --surface: #111b17;
+  --sunk: #16231e;
+  --ink: #edf1ee;
+  --muted: #9aa7a0;
+  --line: #243430;
+
+  --forest: #0a2b23;
+  --forest-deep: #07201a;
+  --gold: #c9a66b;
+  --gold-soft: #d4b67f;
+  --gold-text: #d4b67f;
+
+  --cta: #d4b67f;
+  --cta-ink: #14201c;
+  --cta-hover: #e2c894;
+  --link: #8fd1b5;
+
+  --ok: #5bd3a5;
+  --warn: #f0a95a;
+  --info: #a59bf2;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-text: var(--gold-text);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-cta-hover: var(--cta-hover);
+  --color-link: var(--link);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+}
+
+@theme {
+  /* legacy names, still used by the admin screens */
+  --color-primary: #0e3b2f;
+  --color-dark: #0a2b23;
+
+  --shadow-lift: 0 1px 2px rgb(23 26 25 / 0.05), 0 12px 32px -12px rgb(23 26 25 / 0.18);
+
+  /* font sizes some older components still reference */
+  --text-xm: 1.125rem;
+  --text-40: 2.5rem;
+  --text-52: 3.25rem;
+
+  --breakpoint-xs: 23.438rem;
+  --breakpoint-mobile: 32.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: #14201c;
+}
+
+/* Visible keyboard focus everywhere */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 82.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Hide scrollbar utility (older components) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Thin, quiet scrollbars inside the filter rail */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* The signature shape: an arch, like a doorway or window in the logo's roofline */
+.arch { border-radius: 9999px 9999px 14px 14px; }
+
+/* One orchestrated moment: the hero arches rise into place on first load */
+@keyframes arch-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.arch-rise { animation: arch-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .arch-rise, [data-motion] { animation: none !important; transition: none !important; }
+}
+
+.blog-details p, .blog-details hr {
+  @apply mb-8;
+}
+
+.blog-details strong {
+  @apply font-bold dark:text-white;
+}
+
+.blog-details ul {
+  @apply list-none space-y-3 mb-10;
+}
+
+.blog-details ul li {
+  @apply mb-0 relative pl-4 text-base leading-[1.2] before:absolute before:w-1 before:h-1 before:rounded-full before:bg-dark dark:before:bg-white/60 before:top-2 before:left-0;
+}
+
+.blog-details ol {
+  @apply mb-8 list-inside list-decimal space-y-3;
+}
+
+.blog-details ol li {
+  @apply mb-0
+}
+
+.blog-details h1 {
+  @apply mb-8 text-3xl font-bold text-dark dark:text-white sm:text-4xl md:text-[40px] md:leading-[1.28];
+}
+
+.blog-details h2 {
+  @apply mb-2 text-2xl font-bold text-dark dark:text-white sm:text-3xl md:text-[35px] md:leading-[1.28];
+}
+
+.blog-details h3 {
+  @apply mb-6 text-2xl text-dark dark:text-white sm:leading-[40px];
+}
+
+.blog-details h4 {
+  @apply mb-6 text-xl leading-[1.2] text-dark dark:text-white;
+}
+
+.blog-details hr {
+  @apply border-white
+}
+
+.blog-details p {
+  @apply text-dark dark:text-white text-xm leading-[1.2]
+}
